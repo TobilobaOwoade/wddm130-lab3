@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WDDM130 Lab 3</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Client-Side Order Table</h1>
+    </header>
+
+    <main>
+        <div id="left">
+            <form name="custform" action="#" method="post" onsubmit="return addOrder();">
+                <fieldset>
+                    <legend>Add Customer Info</legend>
+
+                    <div>
+                        <label for="cname">Name: </label>
+                        <input type="text" name="cname" id="cname">
+                    </div>
+
+                    <div>
+                        <label for="ptype">Product Type: </label>
+                        <select name="ptype" id="ptype">
+                            <option value="Laptop">Laptop</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Phone">Phone</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="qty">Quantity: </label>
+                        <input type="number" name="qty" id="qty">
+                    </div>
+
+                    <div>
+                        <label for="pcode">Promo Code: </label>
+                        <input type="text" name="pcode" id="pcode" placeholder="Optional">
+                    </div>
+
+                    <div>
+                        <label for="postal">Postal Code: </label>
+                        <input type="text" name="postal" id="postal" placeholder="A1B 3X7">
+                    </div>
+
+                    <div>
+                        <label for="phone">Phone: </label>
+                        <input type="text" name="phone" id="phone" placeholder="123-456-7890">
+                    </div>
+
+                    <div id="formSubmit">
+                        <input type="submit" value="Submit">
+                        <input type="reset" value="Reset">
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+
+        <div id="right">
+            <div id="message"></div>
+
+            <h2>Orders Table</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Discount</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="orderTableBody">
+                </tbody>
+            </table>
+
+            <section id="summary">
+                <h2>Summary</h2>
+                <p>Total number of orders: <span id="totalOrders">0</span></p>
+                <p>Total quantity ordered: <span id="totalQuantity">0</span></p>
+                <p>Total revenue: $<span id="totalRevenue">0.00</span></p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
